@@ -5,12 +5,15 @@ import { useParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Send, Check, Sparkles } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { MobileGiftAssistant } from '@/components/mobile/MobileGiftAssistant';
 import { apiFetch } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { Event, GiftRecommendation, Message } from '@festisync/shared';
 
 export default function EventAssistantPage() {
   const { eventId } = useParams<{ eventId: string }>();
   const qc = useQueryClient();
+  const { isMobile } = useDevicePresentation();
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [selectedGiftMsg, setSelectedGiftMsg] = useState('');
@@ -49,6 +52,31 @@ export default function EventAssistantPage() {
     });
     setSelectedGiftMsg(`Saved "${rec.name}" to this event's gifts.`);
     await qc.invalidateQueries({ queryKey: ['gifts'] });
+  }
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileGiftAssistant
+          event={data?.event}
+          messages={data?.messages ?? []}
+          isLoading={isLoading}
+          sending={sending}
+          onSend={async (text) => {
+            setSending(true);
+            try {
+              await apiFetch(`/events/${eventId}/conversation/messages`, {
+                method: 'POST',
+                body: JSON.stringify({ content: text }),
+              });
+              await qc.invalidateQueries({ queryKey: ['conversation', eventId] });
+            } finally {
+              setSending(false);
+            }
+          }}
+        />
+      </AppShell>
+    );
   }
 
   return (

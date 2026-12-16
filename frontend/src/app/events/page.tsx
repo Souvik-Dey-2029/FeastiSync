@@ -5,12 +5,15 @@ import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { PlusCircle, Search, MapPin, Clock } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { MobileEventList } from '@/components/mobile/MobileEventList';
 import { apiFetch } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { Event } from '@festisync/shared';
 
 export default function EventsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const { isMobile } = useDevicePresentation();
 
   const { data, isLoading } = useQuery({
     queryKey: ['events'],
@@ -24,6 +27,14 @@ export default function EventsPage() {
     const matchesStatus = statusFilter === 'ALL' || e.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileEventList events={data?.events || []} isLoading={isLoading} />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>

@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { FileText, Upload, Mic, PenLine, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { MobileInvitationFlow } from '@/components/mobile/MobileInvitationFlow';
 import { apiFetch } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { ExtractedEventCandidate, ExtractionJob } from '@festisync/shared';
 
 type Tab = 'text' | 'file' | 'manual';
@@ -36,6 +38,7 @@ function toLocalInput(iso?: string): string {
 export default function NewEventPage() {
   const router = useRouter();
   const qc = useQueryClient();
+  const { isMobile } = useDevicePresentation();
   const [tab, setTab] = useState<Tab>('text');
   const [rawText, setRawText] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -197,6 +200,14 @@ export default function NewEventPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileInvitationFlow />
+      </AppShell>
+    );
   }
 
   return (

@@ -2,10 +2,13 @@
 
 import React, { useState } from 'react';
 import { AppShell } from '@/components/AppShell';
+import { MobileSettings } from '@/components/mobile/MobileSettings';
 import { apiFetch, useAuthStore } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 
 export default function SettingsPage() {
   const { user } = useAuthStore();
+  const { isMobile } = useDevicePresentation();
   const [name, setName] = useState(user?.name || '');
   const [timezone, setTimezone] = useState(user?.timezone || 'UTC');
   const [origin, setOrigin] = useState('San Francisco, CA');
@@ -23,6 +26,23 @@ export default function SettingsPage() {
     });
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
+  }
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileSettings
+          name={name}
+          setName={setName}
+          timezone={timezone}
+          setTimezone={setTimezone}
+          origin={origin}
+          setOrigin={setOrigin}
+          saved={saved}
+          onSave={handleSave}
+        />
+      </AppShell>
+    );
   }
 
   return (

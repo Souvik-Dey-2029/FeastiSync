@@ -1,70 +1,115 @@
 import React from 'react';
 import Link from 'next/link';
-import { WinterHeroEnvironment } from '@/components/landing/WinterHeroEnvironment';
-import { EnvelopeReveal3D } from '@/components/landing/EnvelopeReveal3D';
-import { FeatureCardStagger } from '@/components/landing/FeatureCardStagger';
+import { ArrowRight } from 'lucide-react';
+import { Snowfall2D } from '@/components/landing/Snowfall2D';
+import { LandingHeader } from '@/components/landing/LandingHeader';
+import { EditorialHero } from '@/components/landing/EditorialHero';
+import { CinematicPageReveal } from '@/components/landing/CinematicPageReveal';
+import { ProductCapabilities } from '@/components/landing/ProductCapabilities';
+import { ProductPreview } from '@/components/landing/ProductPreview';
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-frost/70 via-snow to-snow text-ink dark:from-[#071320] dark:via-ink dark:to-ink dark:text-snow">
-      <WinterHeroEnvironment />
-
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link href="/" className="font-display text-2xl font-bold tracking-tight">
-          Festi<span className="text-glacier">Sync</span>
-        </Link>
-        <div className="flex items-center gap-3">
-          <Link
-            href="/login"
-            className="rounded-xl px-4 py-2 text-sm font-semibold text-navy hover:bg-white/60 dark:text-frost"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-snow shadow-sm hover:bg-navy dark:bg-glacier dark:text-ink"
-          >
-            Get Started
-          </Link>
+    <div className="relative min-h-screen overflow-x-clip bg-[#F8FCFF] text-[#0B1F33] dark:bg-[#07192B] dark:text-[#F4FAFF]">
+      {/* Continuous Alpine Scene: Sticky background stays visible around the expanding white panel */}
+      <div className="relative">
+        <div className="sticky top-0 h-screen w-full overflow-hidden pointer-events-none">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/backgrounds/winter-alpine-hero-16x9.png')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#07192B]/55 via-[#0B1F33]/35 to-[#07192B]/70"
+          />
+          <Snowfall2D />
         </div>
-      </header>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-10">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <span className="inline-block rounded-full border border-glacier/40 bg-white/80 px-3 py-1 text-xs font-semibold text-navy dark:bg-ink/80 dark:text-glacier">
-              Arctic Blue Edition · Invitation to Attendance
-            </span>
-            <h1 className="mt-4 font-editorial text-4xl leading-tight sm:text-5xl">
-              Every celebration, organized from invitation to arrival.
-            </h1>
-            <p className="mt-4 max-w-xl text-base text-navy/80 dark:text-frost/80">
-              Extract multi-ceremony invitations, plan thoughtful gifts per event, and optimize your
-              attendance schedule with real travel-time awareness.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/register"
-                className="rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-snow shadow-md hover:bg-navy dark:bg-glacier dark:text-ink"
-              >
-                Start Planning Free
-              </Link>
-              <Link
-                href="/dashboard"
-                className="rounded-xl border border-glacier/40 bg-white/80 px-6 py-3 text-sm font-semibold text-ink hover:bg-white dark:bg-ink/80 dark:text-snow"
-              >
-                Open Dashboard
-              </Link>
+        {/* Hero overlaid on the sticky alpine scene */}
+        <div className="relative z-10 -mt-[100vh]">
+          <LandingHeader />
+          <EditorialHero />
+        </div>
+
+        {/* Expanding White Page Transition -> reveals WorkflowStepper */}
+        <CinematicPageReveal />
+      </div>
+
+      {/* Main Editorial Scroll Experience */}
+      <main>
+        <ProductCapabilities />
+        <ProductPreview />
+
+        {/* Section 5: Final CTA */}
+        <section
+          id="about"
+          className="mx-auto w-full max-w-[1440px] px-6 py-20 lg:px-12"
+        >
+          <div className="relative overflow-hidden rounded-3xl border border-[#D6EAF2] bg-[#0B1F33] px-8 py-16 text-white shadow-xl dark:border-[#27516A] dark:bg-[#102B43] sm:px-14 lg:py-20">
+            <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#69C9DF]">
+                  Ready for every celebration
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+                  Make every celebration easier to reach.
+                </h2>
+                <p className="mt-4 text-base text-[#DDF3F7]/85">
+                  Start with a single invitation and let FestiSync organize your ceremonies, gifts,
+                  preparation tasks, and arrival plan.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#69C9DF] px-7 py-3.5 text-sm font-bold text-[#0B1F33] transition hover:bg-[#DDF3F7]"
+                >
+                  Get Started
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                >
+                  Sign In
+                </Link>
+              </div>
             </div>
           </div>
-
-          <EnvelopeReveal3D />
-        </div>
-
-        <section className="mt-16">
-          <FeatureCardStagger />
         </section>
       </main>
+
+      {/* Section 6: Footer */}
+      <footer className="border-t border-[#D6EAF2] bg-white/80 dark:border-[#27516A] dark:bg-[#07192B]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-6 py-12 md:flex-row md:items-center lg:px-12">
+          <div>
+            <Link href="/" className="font-display text-xl font-extrabold tracking-tight">
+              Festi<span className="text-[#46BBD5] dark:text-[#69C9DF]">Sync</span>
+            </Link>
+            <p className="mt-2 text-xs text-[#587487] dark:text-[#A8C2D3]">
+              Intelligent Invitation-to-Attendance Optimization Platform.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-6 text-sm font-medium text-[#587487] dark:text-[#A8C2D3]">
+            <a href="#how-it-works" className="hover:text-[#0B1F33] dark:hover:text-white">
+              How it Works
+            </a>
+            <a href="#features" className="hover:text-[#0B1F33] dark:hover:text-white">
+              Features
+            </a>
+            <a href="#experience" className="hover:text-[#0B1F33] dark:hover:text-white">
+              Experience
+            </a>
+            <Link href="/login" className="hover:text-[#0B1F33] dark:hover:text-white">
+              Sign In
+            </Link>
+            <Link href="/register" className="hover:text-[#0B1F33] dark:hover:text-white">
+              Get Started
+            </Link>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }

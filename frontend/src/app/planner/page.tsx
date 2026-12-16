@@ -4,12 +4,15 @@ import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Route, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { MobilePlanner } from '@/components/mobile/MobilePlanner';
 import { RouteMap } from '@/components/RouteMap';
 import { apiFetch } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { AttendancePlan, Event, PlanStrategy } from '@festisync/shared';
 
 export default function PlannerPage() {
   const qc = useQueryClient();
+  const { isMobile } = useDevicePresentation();
   const [origin, setOrigin] = useState('San Francisco, CA');
   const [strategy, setStrategy] = useState<PlanStrategy>('MAX_ATTENDANCE');
   const [bufferMinutes, setBufferMinutes] = useState(15);
@@ -70,6 +73,23 @@ export default function PlannerPage() {
           }),
       ]
     : [];
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobilePlanner
+          events={events}
+          origin={origin}
+          setOrigin={setOrigin}
+          strategy={strategy}
+          setStrategy={setStrategy}
+          plan={plan}
+          loading={loading}
+          onOptimize={handleOptimize}
+        />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>

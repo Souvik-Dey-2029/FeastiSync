@@ -6,13 +6,18 @@ import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Sparkles, Navigation, Bell, CheckCircle2, Trash2, Plus } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { MobileEventDetails } from '@/components/mobile/MobileEventDetails';
 import { apiFetch } from '@/lib/api';
+import { invalidateEventRelated } from '@/lib/queryKeys';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { Event, Gift, PreparationTask, Reminder, InvitationFile } from '@festisync/shared';
 
 export default function EventDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const qc = useQueryClient();
+  const { isMobile } = useDevicePresentation();
+  const [confirmPending, setConfirmPending] = useState(false);
 
   const [taskTitle, setTaskTitle] = useState('');
   const [remTitle, setRemTitle] = useState('');
@@ -69,10 +74,36 @@ export default function EventDetailPage() {
     await qc.invalidateQueries({ queryKey: ['event', id] });
   }
 
+  async function handleConfirm() {
+    setConfirmPending(true);
+    try {
+      await apiFetch(`/events/${id}/confirm`, { method: 'POST' });
+      await invalidateEventRelated(qc, id);
+    } finally {
+      setConfirmPending(false);
+    }
+  }
+
   async function handleDelete() {
     await apiFetch(`/events/${id}`, { method: 'DELETE' });
-    await qc.invalidateQueries({ queryKey: ['events'] });
+    await invalidateEventRelated(qc, id);
     router.push('/events');
+  }
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileEventDetails
+          event={data?.event}
+          gifts={data?.gifts ?? []}
+          tasks={data?.tasks ?? []}
+          isLoading={isLoading}
+          onConfirm={handleConfirm}
+          onDelete={handleDelete}
+          confirmPending={confirmPending}
+        />
+      </AppShell>
+    );
   }
 
   if (isLoading) {

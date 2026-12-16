@@ -9,12 +9,15 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import listPlugin from '@fullcalendar/list';
 import interactionPlugin from '@fullcalendar/interaction';
 import { AppShell } from '@/components/AppShell';
+import { MobileCalendar } from '@/components/mobile/MobileCalendar';
 import { apiFetch } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { Event } from '@festisync/shared';
 
 export default function CalendarPage() {
   const router = useRouter();
-  const { data } = useQuery({
+  const { isMobile } = useDevicePresentation();
+  const { data, isLoading } = useQuery({
     queryKey: ['calendar'],
     queryFn: () => apiFetch<{ events: Event[] }>('/calendar'),
   });
@@ -27,6 +30,14 @@ export default function CalendarPage() {
     backgroundColor: e.requirement === 'MUST_ATTEND' ? '#0B1F33' : '#173B57',
     borderColor: '#69C9DF',
   }));
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileCalendar events={data?.events || []} isLoading={isLoading} />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>

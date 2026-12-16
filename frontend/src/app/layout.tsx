@@ -38,8 +38,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable} ${dmSerif.variable}`}>
-      <body className="min-h-screen bg-snow text-ink dark:bg-[#071320] dark:text-snow">
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${inter.variable} ${dmSerif.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('festisync-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';}}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-snow text-ink dark:bg-[#08182B] dark:text-snow">
         <Providers>{children}</Providers>
       </body>
     </html>

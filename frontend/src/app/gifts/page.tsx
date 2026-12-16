@@ -3,7 +3,10 @@
 import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AppShell } from '@/components/AppShell';
+import { MobileGiftsAndPrep } from '@/components/mobile/MobileGiftsAndPrep';
 import { apiFetch } from '@/lib/api';
+import { invalidateEventRelated } from '@/lib/queryKeys';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { Gift, GiftStatus, PreparationTask } from '@festisync/shared';
 
 const GIFT_STATUSES: GiftStatus[] = [
@@ -19,15 +22,36 @@ const GIFT_STATUSES: GiftStatus[] = [
 
 export default function GiftsAndPrepPage() {
   const qc = useQueryClient();
+  const { isMobile } = useDevicePresentation();
 
-  const { data: giftsData } = useQuery({
+  const { data: giftsData, isLoading: giftsLoading } = useQuery({
     queryKey: ['gifts'],
     queryFn: () => apiFetch<{ gifts: Gift[] }>('/gifts'),
   });
-  const { data: tasksData } = useQuery({
+  const { data: tasksData, isLoading: tasksLoading } = useQuery({
     queryKey: ['tasks'],
     queryFn: () => apiFetch<{ tasks: PreparationTask[] }>('/tasks'),
   });
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileGiftsAndPrep
+          gifts={giftsData?.gifts || []}
+          tasks={tasksData?.tasks || []}
+          isLoading={giftsLoading || tasksLoading}
+          onToggleTask={async (task) => {
+            const nextStatus = task.status === 'COMPLETED' ? 'TODO' : 'COMPLETED';
+            await apiFetch(`/tasks/${task.taskId}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: nextStatus }),
+            });
+            await invalidateEventRelated(qc, task.eventId);
+          }}
+        />
+      </AppShell>
+    );
+  }
 
   async function updateGiftStatus(giftId: string, purchaseStatus: GiftStatus) {
     await apiFetch(`/gifts/${giftId}`, {

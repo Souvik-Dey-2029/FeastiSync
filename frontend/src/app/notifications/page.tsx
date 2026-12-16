@@ -4,13 +4,16 @@ import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bell, Clock, Trash2, Send } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { MobileNotifications } from '@/components/mobile/MobileNotifications';
 import { apiFetch } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
 import { NotificationLog, Reminder } from '@festisync/shared';
 
 export default function NotificationsPage() {
   const qc = useQueryClient();
+  const { isMobile } = useDevicePresentation();
 
-  const { data: remData } = useQuery({
+  const { data: remData, isLoading } = useQuery({
     queryKey: ['reminders'],
     queryFn: () => apiFetch<{ reminders: Reminder[] }>('/reminders'),
   });
@@ -25,6 +28,18 @@ export default function NotificationsPage() {
       body: JSON.stringify({ snoozeMinutes: 15 }),
     });
     await qc.invalidateQueries({ queryKey: ['reminders'] });
+  }
+
+  if (isMobile) {
+    return (
+      <AppShell>
+        <MobileNotifications
+          reminders={remData?.reminders || []}
+          isLoading={isLoading}
+          onSnooze={handleSnooze}
+        />
+      </AppShell>
+    );
   }
 
   async function handleDeliver(id: string) {

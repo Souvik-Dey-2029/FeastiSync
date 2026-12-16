@@ -18,6 +18,9 @@ import {
   CalendarCheck2,
 } from 'lucide-react';
 import { useAuthStore } from '@/lib/api';
+import { useDevicePresentation } from '@/lib/useDevicePresentation';
+import { SnowflakeLoader } from '@/components/ui/SnowflakeLoader';
+import { MobileAppShell } from '@/components/mobile/MobileAppShell';
 
 const NAV_ITEMS = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -42,7 +45,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { token, user, hydrated, logout } = useAuthStore();
-  const [dark, setDark] = useState(false);
+  const { mounted, isMobile } = useDevicePresentation();
+  const [dark, setDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem('festisync-theme') === 'dark';
+  });
 
   useEffect(() => {
     if (hydrated && !token) {
@@ -52,20 +59,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('festisync-theme', dark ? 'dark' : 'light');
   }, [dark]);
 
-  if (!hydrated || !token) {
+  if (!mounted || !hydrated || !token) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-snow dark:bg-[#071320]">
-        <div className="rounded-card border border-glacier/30 bg-white/80 px-6 py-4 text-sm text-navy dark:bg-ink dark:text-frost">
-          Loading FestiSync...
-        </div>
+      <div className="winter-night-surface flex min-h-screen items-center justify-center bg-snow dark:bg-[#08182B]">
+        <SnowflakeLoader label="Preparing FestiSync…" />
       </div>
     );
   }
 
+  if (isMobile) {
+    return (
+      <MobileAppShell dark={dark} onToggleTheme={() => setDark((d) => !d)}>
+        {children}
+      </MobileAppShell>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-snow text-ink dark:bg-[#071320] dark:text-snow">
+    <div className="winter-night-surface min-h-screen bg-snow text-ink dark:bg-[#08182B] dark:text-snow">
       {/* Desktop Persistent Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-glacier/25 bg-white/90 px-4 py-6 backdrop-blur-md dark:bg-ink/95 md:flex">
         <div className="mb-6 flex items-center justify-between px-2">
@@ -133,53 +148,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Mobile Top Header */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-glacier/20 bg-white/90 px-4 py-3 backdrop-blur-md dark:bg-ink/95 md:hidden">
-        <Link href="/dashboard" className="font-display text-lg font-bold text-ink dark:text-snow">
-          Festi<span className="text-glacier">Sync</span>
-        </Link>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setDark((d) => !d)}
-            aria-label="Toggle dark mode"
-            className="rounded-lg p-2 text-navy dark:text-frost"
-          >
-            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-          <Link href="/settings" className="rounded-lg p-2 text-navy dark:text-frost" aria-label="Settings">
-            <Settings className="h-4 w-4" />
-          </Link>
-        </div>
-      </header>
-
       {/* Main Content */}
-      <main className="pb-24 pt-4 md:pl-64 md:pb-10 md:pt-6">
+      <main className="pb-10 pt-6 md:pl-64">
         <div className="mx-auto max-w-6xl px-4 md:px-8">{children}</div>
       </main>
-
-      {/* Mobile Bottom Navigation */}
-      <nav
-        aria-label="Mobile Navigation"
-        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-glacier/25 bg-white/95 py-2 backdrop-blur-md dark:bg-ink/95 md:hidden"
-      >
-        {MOBILE_NAV.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium ${
-                active ? 'text-ink dark:text-glacier' : 'text-navy/65 dark:text-frost/65'
-              }`}
-            >
-              <Icon className="h-5 w-5" />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
     </div>
   );
 }
