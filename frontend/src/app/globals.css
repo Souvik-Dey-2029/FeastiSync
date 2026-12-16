@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #F8FCFF;
+  --bg-surface: #FFFFFF;
+  --bg-frost: #DDF3F7;
+  --text-primary: #0B1F33;
+  --text-secondary: #173B57;
+  --accent-glacier: #69C9DF;
+  --accent-gold: #CDAE73;
+}
+
+.dark {
+  --bg-primary: #071320;
+  --bg-surface: #0B1F33;
+  --bg-frost: #122B45;
+  --text-primary: #F8FCFF;
+  --text-secondary: #DDF3F7;
+  --accent-glacier: #69C9DF;
+  --accent-gold: #CDAE73;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(105, 201, 223, 0.25);
+}
+
+.dark .glass-panel {
+  background: rgba(11, 31, 51, 0.78);
+  border: 1px solid rgba(105, 201, 223, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

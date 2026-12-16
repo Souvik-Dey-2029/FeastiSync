@@ -1,0 +1,16 @@
+{
+  "name": "FestiSync",
+  "short_name": "FestiSync",
+  "description": "Invitation-to-attendance planner with AI extraction, gift assistant, and route optimization.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F8FCFF",
+  "theme_color": "#0B1F33",
+  "icons": [
+    {
+      "src": "/assets/renders/photoreal/invitation-envelope-premium.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
