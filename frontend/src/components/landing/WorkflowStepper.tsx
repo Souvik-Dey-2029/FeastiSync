@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, MotionValue, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
 const STEPS = [
@@ -68,10 +68,24 @@ const STEPS = [
   },
 ];
 
-export function WorkflowStepper() {
+export function WorkflowStepper({
+  scrollProgress,
+}: {
+  scrollProgress?: MotionValue<number>;
+} = {}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
   const active = STEPS[activeIndex];
+
+  useEffect(() => {
+    if (!scrollProgress || reduceMotion) return;
+    return scrollProgress.on('change', (v) => {
+      // Map scroll progress [0.35, 0.95] across the 6 workflow steps
+      const normalized = Math.max(0, Math.min(1, (v - 0.35) / 0.6));
+      const nextIdx = Math.min(STEPS.length - 1, Math.floor(normalized * STEPS.length));
+      setActiveIndex(nextIdx);
+    });
+  }, [scrollProgress, reduceMotion]);
 
   return (
     <section

@@ -5,6 +5,7 @@ import { Snowfall2D } from '@/components/landing/Snowfall2D';
 import { LandingHeader } from '@/components/landing/LandingHeader';
 import { EditorialHero } from '@/components/landing/EditorialHero';
 import { CinematicPageReveal } from '@/components/landing/CinematicPageReveal';
+import { ScrollChapterPanel } from '@/components/landing/ScrollChapterPanel';
 import { ProductCapabilities } from '@/components/landing/ProductCapabilities';
 import { ProductPreview } from '@/components/landing/ProductPreview';
 
@@ -36,28 +37,44 @@ export default function LandingPage() {
         <CinematicPageReveal />
       </div>
 
-      {/* Main Editorial Scroll Experience */}
+      {/* Main Editorial Scroll Experience — Chapters 02, 03, 04 */}
       <main>
-        <ProductCapabilities />
-        <ProductPreview />
-
-        {/* Section 5: Final CTA */}
-        <section
-          id="about"
-          className="mx-auto w-full max-w-[1440px] px-6 py-20 lg:px-12"
+        {/* Chapter 02: Left-Origin Zoom Reveal -> Product Capabilities */}
+        <ScrollChapterPanel
+          variant="left-zoom"
+          surfaceClassName="bg-[#EFF8FC] dark:bg-[#0B2238]"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-[#D6EAF2] bg-[#0B1F33] px-8 py-16 text-white shadow-xl dark:border-[#27516A] dark:bg-[#102B43] sm:px-14 lg:py-20">
-            <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <ProductCapabilities />
+        </ScrollChapterPanel>
+
+        {/* Chapter 03: Right-Origin Zoom Reveal -> Product Preview */}
+        <ScrollChapterPanel
+          variant="right-zoom"
+          surfaceClassName="bg-[#F8FCFF] dark:bg-[#07192B]"
+        >
+          <ProductPreview />
+        </ScrollChapterPanel>
+
+        {/* Chapter 04: Bottom-to-Center Reveal -> Final CTA */}
+        <ScrollChapterPanel
+          variant="bottom-reveal"
+          surfaceClassName="bg-[#0B1F33] text-white dark:bg-[#102B43]"
+        >
+          <section
+            id="about"
+            className="mx-auto w-full max-w-[1440px] px-6 py-20 lg:px-12"
+          >
+            <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#69C9DF]">
                   Ready for every celebration
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
-                  Make every celebration easier to reach.
+                  Every invitation deserves a perfect plan.
                 </h2>
                 <p className="mt-4 text-base text-[#DDF3F7]/85">
-                  Start with a single invitation and let FestiSync organize your ceremonies, gifts,
-                  preparation tasks, and arrival plan.
+                  Organize every ceremony, prepare every detail, and plan your journey with
+                  FestiSync.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -76,8 +93,8 @@ export default function LandingPage() {
                 </Link>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </ScrollChapterPanel>
       </main>
 
       {/* Section 6: Footer */}

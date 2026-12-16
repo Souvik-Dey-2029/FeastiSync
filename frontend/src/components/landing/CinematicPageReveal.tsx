@@ -53,7 +53,7 @@ export function CinematicPageReveal() {
             }}
             className="w-full"
           >
-            <WorkflowStepper />
+            <WorkflowStepper scrollProgress={smoothProgress} />
           </motion.div>
         </motion.div>
       </div>

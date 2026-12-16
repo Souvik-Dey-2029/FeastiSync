@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useInView, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Calendar, Compass, Gift, LayoutDashboard, Sparkles } from 'lucide-react';
 
 const PREVIEW_TABS = [
@@ -79,12 +80,33 @@ const PREVIEW_TABS = [
 
 export function ProductPreview() {
   const [activeId, setActiveId] = useState('dashboard');
+  const [paused, setPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { amount: 0.35 });
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!inView || paused || reduceMotion) return;
+    const timer = setInterval(() => {
+      setActiveId((curr) => {
+        const idx = PREVIEW_TABS.findIndex((t) => t.id === curr);
+        return PREVIEW_TABS[(idx + 1) % PREVIEW_TABS.length].id;
+      });
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [inView, paused, reduceMotion]);
+
   const active = PREVIEW_TABS.find((t) => t.id === activeId) ?? PREVIEW_TABS[0];
   const Icon = active.icon;
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
       className="mx-auto w-full max-w-[1440px] px-6 py-20 lg:px-12"
     >
       <div className="rounded-3xl border border-[#D6EAF2] bg-[#EFF8FC] p-6 dark:border-[#27516A] dark:bg-[#0B2238] sm:p-10 lg:p-12">
