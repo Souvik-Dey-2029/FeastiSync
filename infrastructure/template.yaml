@@ -63,6 +63,38 @@ Resources:
     Properties:
       Handler: dist/lambda.handler
       CodeUri: ../backend
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref FestiSyncTable
+        - S3CrudPolicy:
+            BucketName: !Ref InvitationsBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource: !Sub 'arn:aws:bedrock:${AWS::Region}::foundation-model/*'
+            - Effect: Allow
+              Action:
+                - transcribe:StartTranscriptionJob
+                - transcribe:GetTranscriptionJob
+              Resource: '*'
+            - Effect: Allow
+              Action:
+                - geo:SearchPlaceIndexForText
+                - geo:CalculateRoute
+              Resource: '*'
+            - Effect: Allow
+              Action:
+                - scheduler:CreateSchedule
+                - scheduler:DeleteSchedule
+              Resource: !Sub 'arn:aws:scheduler:${AWS::Region}:${AWS::AccountId}:schedule/default/festisync-rem-*'
+            - Effect: Allow
+              Action:
+                - logs:CreateLogGroup
+                - logs:CreateLogStream
+                - logs:PutLogEvents
+              Resource: '*'
       Events:
         HttpApi:
           Type: HttpApi

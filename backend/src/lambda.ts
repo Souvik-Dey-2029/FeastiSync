@@ -1,5 +1,6 @@
 import { getConfig } from './config';
 import { LocalJsonDataStore } from './store/dataStore';
+import { DynamoDbDataStore } from './store/dynamoDataStore';
 import { AuthAdapter } from './adapters/authAdapter';
 import { StorageAdapter } from './adapters/storageAdapter';
 import { AiAdapter } from './adapters/aiAdapter';
@@ -8,7 +9,8 @@ import { SchedulerAdapter } from './adapters/schedulerAdapter';
 import { ApiRouter } from './router';
 
 const config = getConfig();
-const store = new LocalJsonDataStore('/tmp/festisync-db.json');
+const store =
+  config.mode === 'aws' ? new DynamoDbDataStore(config) : new LocalJsonDataStore('/tmp/festisync-db.json');
 const router = new ApiRouter(
   store,
   new AuthAdapter(config),

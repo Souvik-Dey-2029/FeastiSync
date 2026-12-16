@@ -11,11 +11,29 @@ const dmSerif = DM_Serif_Display({
   variable: '--font-dm-serif',
 });
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+
 export const metadata: Metadata = {
-  title: 'FestiSync — Invitation to Attendance',
-  description:
-    'AI invitation extraction, event-scoped gift assistant, preparation tracking, and route-aware attendance planning.',
+  ...(appUrl ? { metadataBase: new URL(appUrl) } : {}),
+  title: 'FestiSync',
+  description: 'Intelligent Invitation-to-Attendance Optimization Platform.',
   manifest: '/manifest.json',
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+  },
+  openGraph: {
+    title: 'FestiSync',
+    description: 'Intelligent Invitation-to-Attendance Optimization Platform.',
+    type: 'website',
+    images: [{ url: '/og-image.svg', width: 1200, height: 630, alt: 'FestiSync' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'FestiSync',
+    description: 'From Invitation to Preparation to Destination.',
+    images: ['/og-image.svg'],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

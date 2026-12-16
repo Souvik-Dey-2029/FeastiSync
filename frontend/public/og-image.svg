@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1F33"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#173B57" fill-opacity="0.45" stroke="#69C9DF" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="96" y="120" width="76" height="76" rx="18" fill="#0B1F33" stroke="#69C9DF" stroke-width="2"/>
+  <path d="M116 142H154V151H126V157H148V166H126V176H116V142Z" fill="#F8FCFF"/>
+  <circle cx="150" cy="171" r="6" fill="#69C9DF"/>
+  <text x="96" y="275" fill="#F8FCFF" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700">FestiSync</text>
+  <text x="96" y="340" fill="#DDF3F7" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="500">Intelligent Invitation-to-Attendance Optimization Platform.</text>
+  <text x="96" y="410" fill="#CDAE73" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">From Invitation to Preparation to Destination.</text>
+</svg>

@@ -465,9 +465,17 @@ export class ApiRouter {
     const file = await this.store.getInvitationFile(userId, parsed.data.fileId);
     if (!file) return { status: 404, body: { error: 'Invitation file not found' } };
 
-    const rawText =
-      parsed.data.rawTextHint ||
-      `Celebration Invitation (${file.fileName})\nVenue: Please confirm venue address`;
+    let rawText = parsed.data.rawTextHint || '';
+    if (file.mediaType === 'VOICE' && !rawText) {
+      const tr = await this.ai.transcribeVoiceFromS3(file.s3Key, file.mimeType);
+      if (tr.error) {
+        return { status: 400, body: { error: tr.error } };
+      }
+      rawText = tr.transcript;
+    }
+    if (!rawText) {
+      rawText = `Celebration Invitation (${file.fileName})\nVenue: Please confirm venue address`;
+    }
     const extracted = await this.ai.extractEventsFromText(rawText);
     const now = new Date().toISOString();
     const job: ExtractionJob = {

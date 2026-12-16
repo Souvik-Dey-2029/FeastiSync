@@ -1,0 +1,40 @@
+{
+  "users": {
+    "0166b7ce-4caf-406e-86c3-cfe02f7875e4": {
+      "userId": "0166b7ce-4caf-406e-86c3-cfe02f7875e4",
+      "email": "bossda856@gmail.com",
+      "name": "Souvik Dey",
+      "timezone": "Asia/Calcutta",
+      "createdAt": "2026-12-13T10:47:24.821Z",
+      "passwordHash": "6460662e217c7a9f899208dd70a2c28abdea42f128666a9b78e6c0c064846493"
+    }
+  },
+  "preferences": {
+    "0166b7ce-4caf-406e-86c3-cfe02f7875e4": {
+      "userId": "0166b7ce-4caf-406e-86c3-cfe02f7875e4",
+      "language": "en",
+      "defaultOrigin": {
+        "address": "San Francisco, CA",
+        "lat": 37.7749,
+        "lng": -122.4194
+      },
+      "alertSettings": {
+        "webPushEnabled": true,
+        "emailEnabled": false,
+        "defaultLeadMinutes": 60
+      },
+      "onboardingCompleted": false
+    }
+  },
+  "events": {},
+  "invitationFiles": {},
+  "extractionJobs": {},
+  "gifts": {},
+  "tasks": {},
+  "conversations": {},
+  "messages": {},
+  "plans": {},
+  "reminders": {},
+  "notificationLogs": {},
+  "pushSubscriptions": {}
+}

@@ -1,5 +1,11 @@
 import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
 import {
+  TranscribeClient,
+  StartTranscriptionJobCommand,
+  GetTranscriptionJobCommand,
+  MediaFormat,
+} from '@aws-sdk/client-transcribe';
+import {
   ExtractedEventCandidate,
   Event,
   GiftRecommendation,
@@ -10,11 +16,86 @@ import { AppConfig } from '../config';
 
 export class AiAdapter {
   private bedrock: BedrockRuntimeClient | null = null;
+  private transcribe: TranscribeClient | null = null;
 
   constructor(private config: AppConfig) {
     if (config.mode === 'aws') {
       this.bedrock = new BedrockRuntimeClient({ region: config.awsRegion });
+      this.transcribe = new TranscribeClient({ region: config.awsRegion });
     }
+  }
+
+  async transcribeVoiceFromS3(
+    s3Key: string,
+    mimeType: string
+  ): Promise<{ transcript: string; source: 'aws-transcribe' | 'local-fallback'; error?: string }> {
+    const extMap: Record<string, MediaFormat> = {
+      'audio/mpeg': 'mp3',
+      'audio/mp3': 'mp3',
+      'audio/mp4': 'mp4',
+      'audio/wav': 'wav',
+      'audio/x-wav': 'wav',
+      'audio/flac': 'flac',
+      'audio/ogg': 'ogg',
+      'audio/webm': 'webm',
+    };
+    const mediaFormat = extMap[mimeType.toLowerCase()];
+    if (!mediaFormat) {
+      return {
+        transcript: '',
+        source: 'local-fallback',
+        error: `Unsupported audio format: ${mimeType}`,
+      };
+    }
+
+    if (this.transcribe && this.config.s3Bucket) {
+      const jobName = `festisync-voice-${crypto.randomUUID()}`;
+      try {
+        await this.transcribe.send(
+          new StartTranscriptionJobCommand({
+            TranscriptionJobName: jobName,
+            LanguageCode: 'en-US',
+            MediaFormat: mediaFormat,
+            Media: { MediaFileUri: `s3://${this.config.s3Bucket}/${s3Key}` },
+          })
+        );
+
+        for (let attempt = 0; attempt < 15; attempt++) {
+          await new Promise((r) => setTimeout(r, 1500));
+          const statusRes = await this.transcribe.send(
+            new GetTranscriptionJobCommand({ TranscriptionJobName: jobName })
+          );
+          const job = statusRes.TranscriptionJob;
+          if (job?.TranscriptionJobStatus === 'COMPLETED' && job.Transcript?.TranscriptFileUri) {
+            const resp = await fetch(job.Transcript.TranscriptFileUri);
+            const json = (await resp.json()) as {
+              results?: { transcripts?: { transcript?: string }[] };
+            };
+            const transcript = json.results?.transcripts?.[0]?.transcript || '';
+            return { transcript, source: 'aws-transcribe' };
+          }
+          if (job?.TranscriptionJobStatus === 'FAILED') {
+            return {
+              transcript: '',
+              source: 'aws-transcribe',
+              error: job.FailureReason || 'Transcription job failed',
+            };
+          }
+        }
+        return { transcript: '', source: 'aws-transcribe', error: 'Transcription timed out' };
+      } catch (err) {
+        return {
+          transcript: '',
+          source: 'aws-transcribe',
+          error: err instanceof Error ? err.message : 'Transcribe error',
+        };
+      }
+    }
+
+    return {
+      transcript: `Voice Invitation (${s3Key})\nVenue: Please confirm venue address`,
+      source: 'local-fallback',
+    };
   }
 
   async extractEventsFromText(
