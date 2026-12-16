@@ -8,10 +8,16 @@ import { CinematicPageReveal } from '@/components/landing/CinematicPageReveal';
 import { ScrollChapterPanel } from '@/components/landing/ScrollChapterPanel';
 import { ProductCapabilities } from '@/components/landing/ProductCapabilities';
 import { ProductPreview } from '@/components/landing/ProductPreview';
+import { MobileLandingPage } from '@/components/landing/mobile/MobileLandingPage';
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#F8FCFF] text-[#0B1F33] dark:bg-[#07192B] dark:text-[#F4FAFF]">
+    <>
+      {/* Dedicated Mobile Landing Experience (< 768px) */}
+      <MobileLandingPage />
+
+      {/* Approved Desktop & Tablet Landing Experience (>= 768px) */}
+      <div className="relative hidden min-h-screen overflow-x-clip bg-[#F8FCFF] text-[#0B1F33] dark:bg-[#07192B] dark:text-[#F4FAFF] md:block">
       {/* Continuous Alpine Scene: Sticky background stays visible around the expanding white panel */}
       <div className="relative">
         <div className="sticky top-0 h-screen w-full overflow-hidden pointer-events-none">
@@ -127,6 +133,7 @@ export default function LandingPage() {
           </nav>
         </div>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }

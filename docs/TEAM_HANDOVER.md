@@ -1,17 +1,29 @@
-# FestiSync Team Handover Summary
+# FestiSync — Team Handover
 
-## Completed by Frontend Workstream
-1. Removed heavy 3D foreground rendering (`WinterHeroEnvironment.tsx`, `EnvelopeReveal3D.tsx`) from the landing page.
-2. Preserved the approved alpine hero background (`/assets/backgrounds/winter-alpine-hero-16x9.png`).
-3. Integrated all 13 2D illustrations (SVG + PNG) into `frontend/public/assets/festisync-2d/`.
-4. Implemented `Snowfall2D.tsx` (landing page only, reduced-motion safe), `InvitationReveal2D.tsx` (routes to `/events/new`), and `SnowflakeLoader.tsx`.
-5. Rebuilt `/dashboard` with a data-aware Next Action panel, Invitation Inbox, Upcoming Events, Preparation Tasks (with direct completion), and Travel & Attendance.
-6. Fixed dark mode persistence (`localStorage` + pre-paint script in `layout.tsx`) and applied `.winter-night-surface` / `.winter-cyan-panel` styling.
+## What Was Completed (Frontend & Repo Cleanup)
+- Full Next.js App Router frontend with desktop and dedicated mobile landing/dashboard experiences.
+- Approved 2D visual system (`winter-alpine-hero-16x9.png`, 13 SVG/PNG illustrations in `frontend/public/assets/festisync-2d/`, `Snowfall2D`, `InvitationReveal2D`, `SnowflakeLoader`).
+- Legacy 3D `.glb` models, unused materials/renders, and Three.js/R3F/Drei dependencies removed.
+- Shared Zod schemas and TypeScript types in `@festisync/shared`.
 
-## Ready for Backend Integration
-- All `/api/v1/*` typed service calls in `frontend/src/lib/api.ts` and `@festisync/shared` schemas.
-- Auth hydration in `useAuthStore` ready for Cognito JWT swap.
+## How to Run
+```bash
+npm install
+npm run dev
+```
 
-## Remaining Backend / Infra Work (Other Teammates)
-- Live AWS Cognito, API Gateway, DynamoDB (`DynamoDbDataStore`), S3 presigned uploads, Bedrock extraction/gift AI, Transcribe audio extraction, Amazon Location routing, and EventBridge reminders.
-- Configure non-interactive ESLint config and run Playwright E2E suite against a running dev/staging server.
+## Documentation Map
+- `docs/PROJECT_OVERVIEW.md` — Product summary and stack
+- `docs/ARCHITECTURE.md` — System architecture & `docs/architecture-diagram.mmd`
+- `docs/FRONTEND_HANDOVER.md` — Frontend structure, routes, and themes
+- `docs/BACKEND_HANDOVER.md` — Backend structure, local mode, and AWS adapters
+- `docs/API_INTEGRATION.md` — Endpoint reference
+- `docs/DEVELOPMENT_GUIDE.md` — Setup, scripts, and troubleshooting
+- `docs/ASSET_INVENTORY.md` — Approved 2D assets and removed 3D assets
+- `docs/PROJECT_STATUS.md` — Verified vs pending status
+- `docs/FestiSync_Team_Handover.pdf` — Shareable 6-page handover report
+
+## Suggested Next Steps for Teammates
+1. Deploy `infrastructure/template.yaml` via AWS SAM to a dev/staging AWS account.
+2. Wire and live-test Cognito, DynamoDB (`dynamoDataStore.ts`), S3, Bedrock, Transcribe, Location Service, and EventBridge Scheduler.
+3. Expand Playwright E2E tests (`playwright.config.ts`).

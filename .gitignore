@@ -12,3 +12,6 @@ Thumbs.db
 playwright-report/
 test-results/
 .aws-sam/
+.local-data/
+backend/.local-data/
+*.tsbuildinfo
