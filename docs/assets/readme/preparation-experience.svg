@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" fill="none">
+  <title>Preparation Command Center</title>
+  <rect width="1000" height="320" rx="16" fill="#FFFFFF" stroke="#DDF3F7" stroke-width="2"/>
+
+  <!-- Left: Checklist Card -->
+  <rect x="55" y="45" width="420" height="230" rx="16" fill="#F7FCFF" stroke="#102B45" stroke-width="2"/>
+  <text x="85" y="82" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0B1F33">PREPARATION CHECKLIST</text>
+
+  <!-- Item 1 Done -->
+  <rect x="85" y="102" width="360" height="44" rx="10" fill="#FFFFFF" stroke="#69C9DF" stroke-width="1.5"/>
+  <circle cx="112" cy="124" r="10" fill="#69C9DF"/>
+  <path d="M107 124 L111 128 L118 120" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="134" y="128" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0B1F33">Confirm outfit &amp; dry cleaning</text>
+  <text x="425" y="128" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#69C9DF">DONE</text>
+
+  <!-- Item 2 Done -->
+  <rect x="85" y="156" width="360" height="44" rx="10" fill="#FFFFFF" stroke="#69C9DF" stroke-width="1.5"/>
+  <circle cx="112" cy="178" r="10" fill="#69C9DF"/>
+  <path d="M107 178 L111 182 L118 174" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="134" y="182" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0B1F33">Wrap Sangeet gift &amp; card</text>
+  <text x="425" y="182" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#69C9DF">DONE</text>
+
+  <!-- Item 3 Pending -->
+  <rect x="85" y="210" width="360" height="44" rx="10" fill="#FFFFFF" stroke="#7696AA" stroke-width="1.2"/>
+  <circle cx="112" cy="232" r="10" fill="#DDF3F7" stroke="#102B45" stroke-width="1.6"/>
+  <text x="134" y="236" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0B1F33">Charge camera &amp; pack essentials</text>
+  <text x="425" y="236" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#7696AA">DUE 4:00 PM</text>
+
+  <!-- Right: Progress & Deadlines -->
+  <rect x="525" y="45" width="420" height="230" rx="16" fill="#0B1F33" stroke="#69C9DF" stroke-width="2"/>
+  <text x="560" y="85" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#69C9DF">READINESS OVERVIEW</text>
+  <text x="560" y="130" font-family="system-ui, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF">67% Ready</text>
+  <text x="560" y="155" font-family="system-ui, sans-serif" font-size="12" fill="#DDF3F7">2 of 3 preparation tasks completed</text>
+  <rect x="560" y="176" width="350" height="14" rx="7" fill="#102B45"/>
+  <rect x="560" y="176" width="235" height="14" rx="7" fill="#69C9DF"/>
+  <rect x="560" y="212" width="165" height="36" rx="8" fill="#102B45" stroke="#69C9DF" stroke-width="1.2"/>
+  <text x="642" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Gift Deadline: Dec 11</text>
+  <rect x="745" y="212" width="165" height="36" rx="8" fill="#102B45" stroke="#69C9DF" stroke-width="1.2"/>
+  <text x="827" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#69C9DF">Departure: 5:30 PM</text>
+</svg>

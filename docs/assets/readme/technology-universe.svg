@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" fill="none">
+  <title>FestiSync Technology Universe</title>
+  <rect width="1000" height="320" rx="16" fill="#F7FCFF" stroke="#DDF3F7" stroke-width="2"/>
+
+  <!-- Frontend Cluster -->
+  <rect x="40" y="36" width="285" height="248" rx="14" fill="#FFFFFF" stroke="#102B45" stroke-width="1.8"/>
+  <rect x="40" y="36" width="285" height="38" rx="14" fill="#0B1F33"/>
+  <text x="182" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#69C9DF">FRONTEND EXPERIENCE</text>
+  <text x="64" y="102" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• Next.js 15 &amp; React 18</text>
+  <text x="64" y="132" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• TypeScript 5.7</text>
+  <text x="64" y="162" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• Tailwind CSS &amp; Motion</text>
+  <text x="64" y="192" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• FullCalendar &amp; MapLibre GL</text>
+  <text x="64" y="222" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• TanStack Query &amp; Zustand</text>
+  <text x="64" y="252" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• Zod &amp; Luxon</text>
+
+  <!-- Backend & Contracts Cluster -->
+  <rect x="357" y="36" width="285" height="248" rx="14" fill="#FFFFFF" stroke="#102B45" stroke-width="1.8"/>
+  <rect x="357" y="36" width="285" height="38" rx="14" fill="#102B45"/>
+  <text x="500" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">BACKEND &amp; QUALITY</text>
+  <text x="381" y="102" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• Node.js &amp; TypeScript</text>
+  <text x="381" y="132" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• @festisync/shared (Zod)</text>
+  <text x="381" y="162" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• AWS SDK v3 Adapters</text>
+  <text x="381" y="192" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• aws-jwt-verify &amp; web-push</text>
+  <text x="381" y="222" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• Vitest Unit Testing</text>
+  <text x="381" y="252" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">• Playwright (Configured)</text>
+
+  <!-- AWS Cloud Cluster -->
+  <rect x="675" y="36" width="285" height="248" rx="14" fill="#0B1F33" stroke="#69C9DF" stroke-width="2"/>
+  <rect x="675" y="36" width="285" height="38" rx="14" fill="#102B45"/>
+  <text x="817" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#69C9DF">AWS TARGET CLOUD</text>
+  <text x="699" y="102" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">• AWS Lambda &amp; API Gateway</text>
+  <text x="699" y="132" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">• Amazon DynamoDB &amp; S3</text>
+  <text x="699" y="162" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">• Amazon Bedrock &amp; Transcribe</text>
+  <text x="699" y="192" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">• Amazon Location Service</text>
+  <text x="699" y="222" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">• EventBridge Scheduler</text>
+  <text x="699" y="252" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#69C9DF">• AWS SAM (template.yaml)</text>
+</svg>

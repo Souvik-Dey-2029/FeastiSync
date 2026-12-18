@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" fill="none">
+  <title>FestiSync — From Invitation to Destination</title>
+  <defs>
+    <linearGradient id="closeSky" x1="0" y1="0" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FCFF"/>
+      <stop offset="100%" stop-color="#DDF3F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="280" rx="18" fill="url(#closeSky)" stroke="#DDF3F7" stroke-width="2"/>
+  <path d="M0 215 L180 140 L370 205 L560 125 L760 200 L950 135 L1100 195 L1100 280 L0 280 Z" fill="#0B1F33" opacity="0.9"/>
+  <path d="M0 240 Q280 215 550 240 T1100 235 L1100 280 L0 280 Z" fill="#FFFFFF"/>
+
+  <!-- Path from Invitation to Destination -->
+  <path d="M180 155 C340 85, 760 85, 920 155" stroke="#69C9DF" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+  <circle cx="180" cy="155" r="10" fill="#FFFFFF" stroke="#0B1F33" stroke-width="2.5"/>
+  <circle cx="920" cy="155" r="10" fill="#69C9DF" stroke="#0B1F33" stroke-width="2.5"/>
+
+  <text x="550" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0B1F33">FestiSync</text>
+  <text x="550" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#102B45">From Invitation to Preparation to Destination.</text>
+</svg>

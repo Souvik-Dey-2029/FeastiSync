@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <title>FestiSync — The Winter Celebration Universe</title>
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FCFF"/>
+      <stop offset="65%" stop-color="#DDF3F7"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="mtnBack" x1="0" y1="220" x2="0" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8E4F0"/>
+      <stop offset="100%" stop-color="#F7FCFF"/>
+    </linearGradient>
+    <linearGradient id="mtnFront" x1="0" y1="280" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F33"/>
+      <stop offset="100%" stop-color="#102B45"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#69C9DF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#DDF3F7" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="glassPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#DDF3F7" stop-opacity="0.78"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0B1F33" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="1200" height="520" rx="20" fill="url(#skyGrad)"/>
+
+  <!-- Subtle Aurora / Glacier Glow -->
+  <ellipse cx="600" cy="180" rx="460" ry="150" fill="url(#cyanGlow)"/>
+
+  <!-- Distant Snow Mountains -->
+  <path d="M0 370 L160 245 L310 340 L480 210 L650 325 L820 225 L990 330 L1120 250 L1200 310 L1200 520 L0 520 Z" fill="url(#mtnBack)"/>
+  <!-- Snow Caps on Back Mountains -->
+  <path d="M480 210 L525 245 L498 242 L478 260 L458 240 L435 245 Z" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M820 225 L862 258 L836 254 L818 270 L798 252 L778 258 Z" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M160 245 L195 275 L175 272 L158 286 L142 272 L125 276 Z" fill="#FFFFFF" opacity="0.85"/>
+
+  <!-- Foreground Arctic Navy Ridge -->
+  <path d="M0 420 L190 350 L360 410 L560 365 L760 425 L960 355 L1200 415 L1200 520 L0 520 Z" fill="url(#mtnFront)" opacity="0.92"/>
+  <path d="M0 455 Q300 420 600 455 T1200 445 L1200 520 L0 520 Z" fill="#FFFFFF"/>
+
+  <!-- Glowing Connection Arcs -->
+  <path d="M275 255 C390 150, 510 150, 600 225" stroke="#69C9DF" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+  <path d="M600 225 C690 150, 810 150, 925 255" stroke="#69C9DF" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+  <circle cx="435" cy="172" r="4.5" fill="#69C9DF"/>
+  <circle cx="765" cy="172" r="4.5" fill="#69C9DF"/>
+
+  <!-- Left Frosted Card: Invitation Envelope -->
+  <g filter="url(#softShadow)">
+    <rect x="120" y="195" width="220" height="145" rx="16" fill="url(#glassPanel)" stroke="#69C9DF" stroke-width="1.8"/>
+    <rect x="144" y="218" width="172" height="98" rx="10" fill="#FFFFFF" stroke="#102B45" stroke-width="1.8"/>
+    <path d="M146 222 L230 276 L314 222" stroke="#0B1F33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="230" cy="276" r="11" fill="#69C9DF" stroke="#0B1F33" stroke-width="1.8"/>
+    <path d="M230 270 V282 M224 276 H236" stroke="#0B1F33" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="230" y="362" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0B1F33">INVITATION CAPTURE</text>
+  </g>
+
+  <!-- Center Frosted Card: FestiSync Core -->
+  <g filter="url(#softShadow)">
+    <rect x="470" y="135" width="260" height="190" rx="20" fill="#0B1F33" stroke="#69C9DF" stroke-width="2.2"/>
+    <!-- Crystal Emblem -->
+    <path d="M600 165 V225 M570 195 H630" stroke="#69C9DF" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M579 174 L621 216 M621 174 L579 216" stroke="#DDF3F7" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="600" cy="195" r="9" fill="#102B45" stroke="#FFFFFF" stroke-width="2.2"/>
+    <circle cx="600" cy="195" r="3.5" fill="#69C9DF"/>
+    <text x="600" y="256" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">FestiSync</text>
+    <text x="600" y="280" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#DDF3F7">Celebration Intelligence</text>
+    <rect x="520" y="294" width="160" height="18" rx="9" fill="#102B45" stroke="#69C9DF" stroke-width="1"/>
+    <text x="600" y="307" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#69C9DF">AI · CALENDAR · ROUTE</text>
+  </g>
+
+  <!-- Right Frosted Card: Ceremony & Route -->
+  <g filter="url(#softShadow)">
+    <rect x="860" y="195" width="220" height="145" rx="16" fill="url(#glassPanel)" stroke="#69C9DF" stroke-width="1.8"/>
+    <!-- Mini Calendar Header -->
+    <rect x="884" y="216" width="172" height="28" rx="7" fill="#0B1F33"/>
+    <text x="970" y="234" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#69C9DF">3 CEREMONIES SYNCED</text>
+    <!-- Mini Ceremony Rows -->
+    <rect x="884" y="252" width="172" height="22" rx="6" fill="#FFFFFF" stroke="#7696AA" stroke-width="1"/>
+    <circle cx="898" cy="263" r="4" fill="#69C9DF"/>
+    <text x="910" y="267" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0B1F33">Sangeet · 18:00 · 22m drive</text>
+    <rect x="884" y="280" width="172" height="22" rx="6" fill="#FFFFFF" stroke="#7696AA" stroke-width="1"/>
+    <circle cx="898" cy="291" r="4" fill="#0B1F33"/>
+    <text x="910" y="295" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0B1F33">Reception · 20:30 · Gift Ready</text>
+    <text x="970" y="362" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0B1F33">OPTIMIZED ARRIVAL</text>
+  </g>
+
+  <!-- Vector Snowflakes (Distinct 6-point crystals) -->
+  <g stroke="#69C9DF" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+    <!-- Snowflake 1 -->
+    <g transform="translate(110, 85)">
+      <path d="M0 -14 V14 M-12.1 -7 L12.1 7 M12.1 -7 L-12.1 7"/>
+      <path d="M-4 -10 L0 -6 L4 -10 M-4 10 L0 6 L4 10"/>
+    </g>
+    <!-- Snowflake 2 -->
+    <g transform="translate(360, 75) scale(0.8)">
+      <path d="M0 -14 V14 M-12.1 -7 L12.1 7 M12.1 -7 L-12.1 7"/>
+      <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+    </g>
+    <!-- Snowflake 3 -->
+    <g transform="translate(840, 80) scale(0.9)">
+      <path d="M0 -14 V14 M-12.1 -7 L12.1 7 M12.1 -7 L-12.1 7"/>
+      <path d="M-4 -10 L0 -6 L4 -10 M-4 10 L0 6 L4 10"/>
+    </g>
+    <!-- Snowflake 4 -->
+    <g transform="translate(1090, 95) scale(1.1)">
+      <path d="M0 -14 V14 M-12.1 -7 L12.1 7 M12.1 -7 L-12.1 7"/>
+      <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+    </g>
+    <!-- Snowflake 5 -->
+    <g transform="translate(600, 62) scale(0.75)">
+      <path d="M0 -14 V14 M-12.1 -7 L12.1 7 M12.1 -7 L-12.1 7"/>
+    </g>
+  </g>
+</svg>
