@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>Preparation Management</title>
+  <rect x="9" y="7" width="30" height="34" rx="4" fill="#F8FCFF" stroke="#173B57" stroke-width="2.2"/>
+  <path d="M16 17L19 20L24 14" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 17H33" stroke="#173B57" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M16 26L19 29L24 23" stroke="#69C9DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 26H33" stroke="#173B57" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="19" cy="34" r="2.2" fill="#DDF3F7" stroke="#173B57" stroke-width="1.8"/>
+  <path d="M27 34H33" stroke="#173B57" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

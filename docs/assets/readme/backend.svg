@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>Backend</title>
+  <rect x="8" y="9" width="32" height="10" rx="3" fill="#DDF3F7" stroke="#173B57" stroke-width="2.2"/>
+  <rect x="8" y="23" width="32" height="10" rx="3" fill="#F8FCFF" stroke="#173B57" stroke-width="2.2"/>
+  <circle cx="14" cy="14" r="2" fill="#69C9DF"/>
+  <circle cx="14" cy="28" r="2" fill="#0B1F33"/>
+  <path d="M22 14H34M22 28H34" stroke="#173B57" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M24 33V39M16 39H32" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

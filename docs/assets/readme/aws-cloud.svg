@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>AWS Cloud</title>
+  <path d="M15 34H34C38.4 34 42 30.4 42 26C42 21.9 38.9 18.5 34.9 18.1C33.4 13.4 29 10 23.8 10C17.4 10 12.2 15.1 12 21.5C8.6 22.3 6 25.4 6 29C6 31.8 8.2 34 11 34H15Z" fill="#DDF3F7" stroke="#173B57" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M18 25L24 21L30 25" stroke="#69C9DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 21V31" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
