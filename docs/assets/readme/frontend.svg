@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>Frontend</title>
+  <rect x="6" y="9" width="36" height="28" rx="4" fill="#F8FCFF" stroke="#173B57" stroke-width="2.2"/>
+  <path d="M6 16H42" stroke="#173B57" stroke-width="2.2"/>
+  <circle cx="11" cy="12.5" r="1.4" fill="#69C9DF"/>
+  <circle cx="16" cy="12.5" r="1.4" fill="#173B57"/>
+  <path d="M17 24L13 27.5L17 31" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 24L35 27.5L31 31" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 22L22 33" stroke="#69C9DF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

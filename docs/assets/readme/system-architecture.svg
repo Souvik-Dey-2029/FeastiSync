@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" fill="none">
+  <title>FestiSync System Architecture</title>
+  <rect width="1100" height="500" rx="18" fill="#FFFFFF" stroke="#DDF3F7" stroke-width="2"/>
+
+  <!-- Layer 1: Experience Layer -->
+  <rect x="40" y="28" width="1020" height="90" rx="14" fill="#F7FCFF" stroke="#102B45" stroke-width="1.8"/>
+  <text x="64" y="54" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B1F33">EXPERIENCE LAYER (Next.js 15 App Router)</text>
+  <rect x="64" y="66" width="220" height="36" rx="8" fill="#FFFFFF" stroke="#69C9DF" stroke-width="1.5"/>
+  <text x="174" y="89" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0B1F33">Public Website (/)</text>
+  <rect x="304" y="66" width="220" height="36" rx="8" fill="#FFFFFF" stroke="#69C9DF" stroke-width="1.5"/>
+  <text x="414" y="89" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0B1F33">Desktop App Shell</text>
+  <rect x="544" y="66" width="220" height="36" rx="8" fill="#FFFFFF" stroke="#69C9DF" stroke-width="1.5"/>
+  <text x="654" y="89" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0B1F33">Mobile App Shell</text>
+  <rect x="784" y="66" width="250" height="36" rx="8" fill="#DDF3F7" stroke="#102B45" stroke-width="1.2"/>
+  <text x="909" y="89" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0B1F33">Arctic Light &amp; Winter Night</text>
+
+  <!-- Connector 1->2 -->
+  <path d="M550 118 V142" stroke="#69C9DF" stroke-width="2.5"/>
+
+  <!-- Layer 2: Integration Layer -->
+  <rect x="40" y="142" width="1020" height="82" rx="14" fill="#DDF3F7" stroke="#102B45" stroke-width="1.8"/>
+  <text x="64" y="168" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B1F33">INTEGRATION &amp; CONTRACT LAYER</text>
+  <rect x="64" y="178" width="230" height="34" rx="8" fill="#FFFFFF"/>
+  <text x="179" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0B1F33">REST API Client (/api/v1)</text>
+  <rect x="314" y="178" width="230" height="34" rx="8" fill="#FFFFFF"/>
+  <text x="429" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0B1F33">Auth (Local JWT / Cognito)</text>
+  <rect x="564" y="178" width="230" height="34" rx="8" fill="#FFFFFF"/>
+  <text x="679" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0B1F33">@festisync/shared Types</text>
+  <rect x="814" y="178" width="220" height="34" rx="8" fill="#FFFFFF"/>
+  <text x="924" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0B1F33">Zod Schema Validation</text>
+
+  <!-- Connector 2->3 -->
+  <path d="M550 224 V248" stroke="#69C9DF" stroke-width="2.5"/>
+
+  <!-- Layer 3: Application Layer -->
+  <rect x="40" y="248" width="1020" height="90" rx="14" fill="#F7FCFF" stroke="#102B45" stroke-width="1.8"/>
+  <text x="64" y="274" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B1F33">BACKEND APPLICATION LAYER (Node.js / AWS Lambda)</text>
+  <rect x="64" y="286" width="150" height="36" rx="8" fill="#0B1F33"/>
+  <text x="139" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Events &amp; Profile</text>
+  <rect x="228" y="286" width="150" height="36" rx="8" fill="#0B1F33"/>
+  <text x="303" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#69C9DF">Extraction</text>
+  <rect x="392" y="286" width="150" height="36" rx="8" fill="#0B1F33"/>
+  <text x="467" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Gift Assistant</text>
+  <rect x="556" y="286" width="150" height="36" rx="8" fill="#0B1F33"/>
+  <text x="631" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#69C9DF">Preparation</text>
+  <rect x="720" y="286" width="155" height="36" rx="8" fill="#0B1F33"/>
+  <text x="797" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Planner</text>
+  <rect x="889" y="286" width="145" height="36" rx="8" fill="#0B1F33"/>
+  <text x="961" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#69C9DF">Reminders</text>
+
+  <!-- Connector 3->4 -->
+  <path d="M550 338 V362" stroke="#69C9DF" stroke-width="2.5"/>
+
+  <!-- Layer 4: Infrastructure Layer -->
+  <rect x="40" y="362" width="1020" height="106" rx="14" fill="#0B1F33" stroke="#69C9DF" stroke-width="2"/>
+  <text x="64" y="390" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#69C9DF">INFRASTRUCTURE &amp; ADAPTER LAYER (Local Mode Verified · AWS SAM Target)</text>
+  <rect x="64" y="406" width="180" height="42" rx="8" fill="#102B45" stroke="#69C9DF" stroke-width="1.2"/>
+  <text x="154" y="431" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">DynamoDB / JSON</text>
+  <rect x="260" y="406" width="180" height="42" rx="8" fill="#102B45" stroke="#69C9DF" stroke-width="1.2"/>
+  <text x="350" y="431" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Amazon S3 / Local</text>
+  <rect x="456" y="406" width="190" height="42" rx="8" fill="#102B45" stroke="#69C9DF" stroke-width="1.2"/>
+  <text x="551" y="431" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Bedrock &amp; Transcribe</text>
+  <rect x="662" y="406" width="180" height="42" rx="8" fill="#102B45" stroke="#69C9DF" stroke-width="1.2"/>
+  <text x="752" y="431" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Location Service</text>
+  <rect x="858" y="406" width="176" height="42" rx="8" fill="#102B45" stroke="#69C9DF" stroke-width="1.2"/>
+  <text x="946" y="431" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">EventBridge &amp; CW</text>
+</svg>

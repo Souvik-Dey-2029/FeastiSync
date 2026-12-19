@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-label="Reminder notification bell"><title>Reminder notification bell</title><defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#255E8A"/><stop offset=".55" stop-color="#123B60"/><stop offset="1" stop-color="#0B1F33"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#BDEBFA"/><stop offset=".48" stop-color="#69C9DF"/><stop offset="1" stop-color="#2785B6"/></linearGradient>
+    <linearGradient id="pale" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".56" stop-color="#E9F6FC"/><stop offset="1" stop-color="#CDE7F3"/></linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9FEFF"/><stop offset=".5" stop-color="#B9E0F2"/><stop offset="1" stop-color="#6AAED2"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8E6B9"/><stop offset=".45" stop-color="#D4AF70"/><stop offset="1" stop-color="#9D7542"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#F4EDE0"/></linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A6F2FF"/><stop offset="1" stop-color="#36B9E5"/></linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feOffset dy="10" result="off"/><feColorMatrix in="off" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.12 0 0 0 0 0.22 0 0 0 .20 0" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="frostDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.2" fill="#FFFFFF" opacity=".28"/><circle cx="16" cy="15" r=".8" fill="#FFFFFF" opacity=".2"/></pattern>
+    </defs>
+<g filter="url(#shadow)">
+ <path d="M138 337Q160 302 160 236Q160 143 256 126Q352 143 352 236Q352 302 374 337L396 365H116Z" fill="url(#blue)" stroke="#E6F8FD" stroke-width="6"/>
+ <path d="M167 324Q190 287 190 232Q190 165 256 151Q322 165 322 232Q322 287 345 324" fill="none" stroke="#F9FEFF" stroke-width="10" opacity=".65" stroke-linecap="round"/>
+ <path d="M116 365H396Q390 395 365 395H147Q122 395 116 365Z" fill="url(#navy)" stroke="#8DD5EB" stroke-width="5"/>
+ <circle cx="256" cy="405" r="31" fill="url(#gold)" stroke="#FFF2D6" stroke-width="4"/>
+ <path d="M222 123Q256 91 290 123" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+ <path d="M102 208Q73 236 96 270M410 208Q439 236 416 270" fill="none" stroke="#4DC7E8" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="385" cy="122" r="49" fill="#D64B4B" stroke="#FFFFFF" stroke-width="7"/><path d="M385 96v31m0 17v2" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+</g>
+</svg>

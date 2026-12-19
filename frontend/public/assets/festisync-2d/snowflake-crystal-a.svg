@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-label="Crystal snowflake A"><title>Crystal snowflake A</title><defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#255E8A"/><stop offset=".55" stop-color="#123B60"/><stop offset="1" stop-color="#0B1F33"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#BDEBFA"/><stop offset=".48" stop-color="#69C9DF"/><stop offset="1" stop-color="#2785B6"/></linearGradient>
+    <linearGradient id="pale" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".56" stop-color="#E9F6FC"/><stop offset="1" stop-color="#CDE7F3"/></linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9FEFF"/><stop offset=".5" stop-color="#B9E0F2"/><stop offset="1" stop-color="#6AAED2"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8E6B9"/><stop offset=".45" stop-color="#D4AF70"/><stop offset="1" stop-color="#9D7542"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#F4EDE0"/></linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A6F2FF"/><stop offset="1" stop-color="#36B9E5"/></linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feOffset dy="10" result="off"/><feColorMatrix in="off" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.12 0 0 0 0 0.22 0 0 0 .20 0" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="frostDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.2" fill="#FFFFFF" opacity=".28"/><circle cx="16" cy="15" r=".8" fill="#FFFFFF" opacity=".2"/></pattern>
+    </defs>
+<g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="url(#blue)" stroke-width="17"><path d="M256 55V457M82 155l348 202M82 357l348-202"/></g>
+ <g fill="none" stroke="#EAFBFF" stroke-width="5"><path d="M256 55V457M82 155l348 202M82 357l348-202"/></g>
+ <g fill="none" stroke="url(#navy)" stroke-width="13">
+ <path d="m256 112-37 38m37-38 37 38m-37 235-37-38m37 38 37-38"/>
+ <path d="m132 184 53 4-7 52m-46-56 25 47m228-47-53 4 7 52m46-56-25 47"/>
+ <path d="m132 328 53-4-7-52m-46 56 25-47m228 47-53-4 7-52m46 56-25-47"/>
+ </g>
+ <circle cx="256" cy="256" r="29" fill="url(#cyanGlow)" stroke="#F5FDFF" stroke-width="7"/>
+ <circle cx="256" cy="256" r="10" fill="#FFFFFF"/>
+</g>
+</svg>

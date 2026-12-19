@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" fill="none">
+  <title>Personalized Gift Intelligence</title>
+  <rect width="1000" height="340" rx="16" fill="#F7FCFF" stroke="#DDF3F7" stroke-width="2"/>
+
+  <!-- Left: Gift Box Illustration -->
+  <rect x="65" y="130" width="150" height="125" rx="12" fill="#DDF3F7" stroke="#102B45" stroke-width="2.2"/>
+  <rect x="53" y="102" width="174" height="30" rx="8" fill="#69C9DF" stroke="#0B1F33" stroke-width="2.2"/>
+  <path d="M140 102 V255" stroke="#0B1F33" stroke-width="3"/>
+  <path d="M140 102 C140 80, 112 72, 102 86 C94 96, 112 102, 140 102 Z" fill="#FFFFFF" stroke="#0B1F33" stroke-width="2.2"/>
+  <path d="M140 102 C140 80, 168 72, 178 86 C186 96, 168 102, 140 102 Z" fill="#FFFFFF" stroke="#0B1F33" stroke-width="2.2"/>
+  <text x="140" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">EVENT-LINKED GIFTING</text>
+
+  <!-- Connection -->
+  <path d="M235 175 H310" stroke="#69C9DF" stroke-width="2.8" stroke-dasharray="5 5"/>
+
+  <!-- Center: Event-Specific Assistant Card -->
+  <rect x="320" y="55" width="320" height="230" rx="16" fill="#FFFFFF" stroke="#102B45" stroke-width="2"/>
+  <rect x="320" y="55" width="320" height="44" rx="16" fill="#0B1F33"/>
+  <text x="480" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#69C9DF">GIFT ASSISTANT · SANGEET</text>
+  <rect x="342" y="115" width="276" height="46" rx="10" fill="#F7FCFF" stroke="#69C9DF" stroke-width="1.4"/>
+  <text x="358" y="135" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0B1F33">Artisan Silver Tea Set</text>
+  <text x="358" y="152" font-family="system-ui, sans-serif" font-size="11" fill="#7696AA">Matches couple's traditional theme</text>
+  <rect x="342" y="172" width="276" height="46" rx="10" fill="#F7FCFF" stroke="#DDF3F7" stroke-width="1.4"/>
+  <text x="358" y="192" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0B1F33">Personalized Crystal Frame</text>
+  <text x="358" y="209" font-family="system-ui, sans-serif" font-size="11" fill="#7696AA">Within budget · Ready to wrap</text>
+  <rect x="342" y="232" width="130" height="32" rx="8" fill="#0B1F33"/>
+  <text x="407" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Shortlist Gift</text>
+
+  <!-- Connection -->
+  <path d="M645 175 H715" stroke="#69C9DF" stroke-width="2.8" stroke-dasharray="5 5"/>
+
+  <!-- Right: Budget & Status Panel -->
+  <rect x="725" y="75" width="215" height="190" rx="16" fill="#0B1F33" stroke="#69C9DF" stroke-width="2"/>
+  <text x="832" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#69C9DF">BUDGET &amp; TRACKING</text>
+  <text x="832" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">$120 – $180</text>
+  <text x="832" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#DDF3F7">Allocated for 2 Ceremonies</text>
+  <rect x="752" y="192" width="160" height="10" rx="5" fill="#102B45"/>
+  <rect x="752" y="192" width="115" height="10" rx="5" fill="#69C9DF"/>
+  <text x="832" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#69C9DF">Status: Purchased</text>
+</svg>

@@ -1,0 +1,49 @@
+flowchart TB
+    subgraph Presentation["Presentation Layer (frontend/src)"]
+        PubWeb["Public Website (/)"]
+        DeskApp["Desktop App (/dashboard, /events, /calendar, /gifts, /planner)"]
+        MobApp["Mobile App (landing/mobile & responsive views)"]
+        UIComp["Reusable UI Components"]
+        ThemeAnim["Theme & 2D Animation System (Snowfall2D, InvitationReveal2D, SnowflakeLoader)"]
+    end
+
+    subgraph Integration["Frontend Integration Layer (frontend/src/lib & shared/src)"]
+        APIClient["Typed API Client"]
+        SharedTypes["Shared TypeScript Types (@festisync/shared)"]
+        ZodVal["Zod Validation (schemas.ts)"]
+        AuthState["Auth State (Local Dev / Cognito-ready)"]
+        FEServices["Frontend Services"]
+    end
+
+    subgraph Backend["Backend Application Layer (backend/src)"]
+        Router["HTTP Router (router.ts) / server.ts / lambda.ts"]
+        EventsProf["Events & Profile"]
+        InvExtract["Invitation Extraction"]
+        GiftAssist["Gift Assistant"]
+        PrepSvc["Preparation"]
+        AttPlan["Attendance Planner (attendanceOptimizer.ts)"]
+        RemHandler["Reminder Handler (reminderService.ts)"]
+    end
+
+    subgraph DataInfra["Data & Infrastructure Layer (Local Simulation vs AWS-Ready Adapters)"]
+        LocalStore["Local JSON Store (backend/.local-data/) — Active Local"]
+        Cognito["Amazon Cognito — Pending Live Verification"]
+        APIGW["API Gateway & Lambda (template.yaml) — Pending Deploy"]
+        DynamoDB["Amazon DynamoDB (dynamoDataStore.ts) — Unverified"]
+        S3["Amazon S3 (storageAdapter.ts) — Unverified"]
+        Bedrock["Amazon Bedrock & Transcribe (aiAdapter.ts) — Unverified"]
+        Location["Amazon Location Service (locationAdapter.ts) — Unverified"]
+        EventBridge["EventBridge Scheduler & Web Push (schedulerAdapter.ts) — Unverified"]
+        CloudWatch["CloudWatch Logs — Pending Deploy"]
+    end
+
+    Presentation --> Integration
+    Integration --> Router
+    Router --> EventsProf & InvExtract & GiftAssist & PrepSvc & AttPlan & RemHandler
+    EventsProf & GiftAssist & PrepSvc --> LocalStore
+    EventsProf & GiftAssist & PrepSvc -.-> DynamoDB
+    AuthState -.-> Cognito
+    InvExtract -.-> S3 & Bedrock
+    AttPlan -.-> Location
+    RemHandler -.-> EventBridge
+    Router -.-> APIGW -.-> CloudWatch

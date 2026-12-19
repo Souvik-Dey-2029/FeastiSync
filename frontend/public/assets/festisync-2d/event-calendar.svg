@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-label="Event calendar illustration"><title>Event calendar illustration</title><defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#255E8A"/><stop offset=".55" stop-color="#123B60"/><stop offset="1" stop-color="#0B1F33"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#BDEBFA"/><stop offset=".48" stop-color="#69C9DF"/><stop offset="1" stop-color="#2785B6"/></linearGradient>
+    <linearGradient id="pale" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".56" stop-color="#E9F6FC"/><stop offset="1" stop-color="#CDE7F3"/></linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9FEFF"/><stop offset=".5" stop-color="#B9E0F2"/><stop offset="1" stop-color="#6AAED2"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8E6B9"/><stop offset=".45" stop-color="#D4AF70"/><stop offset="1" stop-color="#9D7542"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#F4EDE0"/></linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A6F2FF"/><stop offset="1" stop-color="#36B9E5"/></linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feOffset dy="10" result="off"/><feColorMatrix in="off" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.12 0 0 0 0 0.22 0 0 0 .20 0" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="frostDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.2" fill="#FFFFFF" opacity=".28"/><circle cx="16" cy="15" r=".8" fill="#FFFFFF" opacity=".2"/></pattern>
+    </defs>
+<g filter="url(#shadow)">
+ <path d="M132 105Q132 82 155 82H355Q378 82 378 105V414Q378 438 355 438H155Q132 438 132 414Z" fill="url(#navy)" stroke="#7DC9E4" stroke-width="5"/>
+ <path d="M151 152H359V405Q359 418 346 418H164Q151 418 151 405Z" fill="url(#pale)"/>
+ <path d="M132 108Q132 82 155 82H355Q378 82 378 108V164H132Z" fill="url(#blue)"/>
+ <path d="M132 158H378" stroke="#F6FDFF" stroke-width="6"/>
+ <g fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"><path d="M180 65v48m54-48v48m54-48v48m54-48v48"/></g>
+ <g fill="#B2CCDB"><rect x="170" y="196" width="33" height="29" rx="7"/><rect x="215" y="196" width="33" height="29" rx="7"/><rect x="260" y="196" width="33" height="29" rx="7"/><rect x="305" y="196" width="33" height="29" rx="7"/><rect x="170" y="239" width="33" height="29" rx="7"/><rect x="215" y="239" width="33" height="29" rx="7"/><rect x="260" y="239" width="33" height="29" rx="7"/><rect x="305" y="239" width="33" height="29" rx="7"/><rect x="170" y="282" width="33" height="29" rx="7"/><rect x="215" y="282" width="33" height="29" rx="7"/><rect x="305" y="282" width="33" height="29" rx="7"/><rect x="170" y="325" width="33" height="29" rx="7"/><rect x="215" y="325" width="33" height="29" rx="7"/><rect x="260" y="325" width="33" height="29" rx="7"/></g>
+ <rect x="258" y="279" width="38" height="37" rx="10" fill="url(#cyanGlow)" stroke="#FFFFFF" stroke-width="4" filter="url(#softGlow)"/>
+ <circle cx="344" cy="358" r="28" fill="url(#gold)" stroke="#FFF4D9" stroke-width="4"/><path d="m331 358 9 9 18-21" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

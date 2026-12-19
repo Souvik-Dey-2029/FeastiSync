@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" fill="none">
+  <title>Intelligent Attendance Optimization</title>
+  <rect width="1000" height="360" rx="16" fill="#F7FCFF" stroke="#DDF3F7" stroke-width="2"/>
+
+  <!-- Left: Route Map Visualization -->
+  <rect x="45" y="40" width="440" height="280" rx="16" fill="#0B1F33" stroke="#69C9DF" stroke-width="2"/>
+  <text x="72" y="74" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#69C9DF">ROUTE &amp; BUFFER GRAPH</text>
+
+  <!-- Route Path -->
+  <path d="M110 245 C175 180, 225 140, 285 155 C345 170, 365 230, 420 120" stroke="#69C9DF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="110" cy="245" r="10" fill="#FFFFFF" stroke="#69C9DF" stroke-width="3"/>
+  <text x="110" y="275" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Origin</text>
+
+  <circle cx="285" cy="155" r="10" fill="#69C9DF" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="285" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#DDF3F7">Venue A (22m)</text>
+
+  <circle cx="420" cy="120" r="10" fill="#69C9DF" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="405" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#DDF3F7">Venue B (18m)</text>
+
+  <rect x="72" y="285" width="386" height="20" rx="6" fill="#102B45"/>
+  <text x="265" y="299" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#69C9DF">Travel Buffer: 15 min · Min Stay: 90 min</text>
+
+  <!-- Right: Conflict & Optimization Result -->
+  <rect x="515" y="40" width="440" height="280" rx="16" fill="#FFFFFF" stroke="#102B45" stroke-width="2"/>
+  <text x="545" y="76" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0B1F33">OPTIMIZED ATTENDANCE PLAN</text>
+
+  <rect x="545" y="98" width="380" height="58" rx="10" fill="#DDF3F7" stroke="#69C9DF" stroke-width="1.6"/>
+  <text x="565" y="122" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">1. Haldi Ceremony · 10:00 – 11:45 AM</text>
+  <text x="565" y="141" font-family="system-ui, sans-serif" font-size="11" fill="#102B45">Priority: High · Depart 09:35 AM</text>
+
+  <rect x="545" y="168" width="380" height="58" rx="10" fill="#F7FCFF" stroke="#102B45" stroke-width="1.4"/>
+  <text x="565" y="192" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">2. Sangeet Gala · 07:00 – 10:30 PM</text>
+  <text x="565" y="211" font-family="system-ui, sans-serif" font-size="11" fill="#7696AA">Zero overlap · 18m transit · 15m buffer</text>
+
+  <rect x="545" y="242" width="380" height="50" rx="10" fill="#0B1F33"/>
+  <text x="735" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#69C9DF">Conflict Resolved · 100% Feasible Route</text>
+</svg>

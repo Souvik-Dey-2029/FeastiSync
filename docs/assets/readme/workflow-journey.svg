@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" fill="none">
+  <title>FestiSync Seven-Stage Winter Journey</title>
+  <rect width="1120" height="260" rx="16" fill="#F7FCFF" stroke="#DDF3F7" stroke-width="2"/>
+
+  <!-- Continuous Journey Line -->
+  <path d="M90 115 H1030" stroke="#69C9DF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Stage 01 -->
+  <circle cx="90" cy="115" r="24" fill="#0B1F33" stroke="#69C9DF" stroke-width="2.5"/>
+  <text x="90" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">01</text>
+  <text x="90" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">Capture</text>
+  <text x="90" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#7696AA">Image, PDF, Text</text>
+
+  <!-- Stage 02 -->
+  <circle cx="246" cy="115" r="24" fill="#FFFFFF" stroke="#102B45" stroke-width="2.5"/>
+  <text x="246" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0B1F33">02</text>
+  <text x="246" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">Extract</text>
+  <text x="246" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#7696AA">AI Ceremony Parse</text>
+
+  <!-- Stage 03 -->
+  <circle cx="402" cy="115" r="24" fill="#FFFFFF" stroke="#102B45" stroke-width="2.5"/>
+  <text x="402" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0B1F33">03</text>
+  <text x="402" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">Confirm</text>
+  <text x="402" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#7696AA">Review Drafts</text>
+
+  <!-- Stage 04 -->
+  <circle cx="558" cy="115" r="24" fill="#DDF3F7" stroke="#102B45" stroke-width="2.5"/>
+  <text x="558" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0B1F33">04</text>
+  <text x="558" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">Organize</text>
+  <text x="558" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#7696AA">Unified Calendar</text>
+
+  <!-- Stage 05 -->
+  <circle cx="714" cy="115" r="24" fill="#FFFFFF" stroke="#102B45" stroke-width="2.5"/>
+  <text x="714" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0B1F33">05</text>
+  <text x="714" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">Prepare</text>
+  <text x="714" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#7696AA">Gifts &amp; Checklists</text>
+
+  <!-- Stage 06 -->
+  <circle cx="870" cy="115" r="24" fill="#FFFFFF" stroke="#102B45" stroke-width="2.5"/>
+  <text x="870" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0B1F33">06</text>
+  <text x="870" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">Optimize</text>
+  <text x="870" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#7696AA">Routes &amp; Buffers</text>
+
+  <!-- Stage 07 -->
+  <circle cx="1030" cy="115" r="24" fill="#0B1F33" stroke="#69C9DF" stroke-width="2.5"/>
+  <text x="1030" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#69C9DF">07</text>
+  <text x="1030" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1F33">Arrive</text>
+  <text x="1030" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#7696AA">Alerts &amp; Destination</text>
+</svg>
