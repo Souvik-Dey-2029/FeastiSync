@@ -119,7 +119,7 @@ export default function LoginPage() {
           }}
           className="mt-3 w-full rounded-xl border border-glacier/50 bg-frost/60 py-2.5 text-sm font-semibold text-ink transition hover:bg-frost disabled:opacity-60 dark:bg-[#0D2238] dark:text-snow"
         >
-          Continue as Demo User (Kolkata, India)
+          Quick Sign In (Ananya Chatterjee)
         </button>
 
         <p className="mt-6 text-center text-sm text-navy/75 dark:text-frost/75">
