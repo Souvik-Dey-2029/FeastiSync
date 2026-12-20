@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { User, UserPreferences } from '@festisync/shared';
 
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
 
 interface AuthState {
   token: string | null;
