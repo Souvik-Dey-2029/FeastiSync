@@ -13,7 +13,7 @@ import { AttendancePlan, Event, PlanStrategy } from '@festisync/shared';
 export default function PlannerPage() {
   const qc = useQueryClient();
   const { isMobile } = useDevicePresentation();
-  const [origin, setOrigin] = useState('San Francisco, CA');
+  const [origin, setOrigin] = useState('Bistupur, Jamshedpur, Jharkhand 831001');
   const [strategy, setStrategy] = useState<PlanStrategy>('MAX_ATTENDANCE');
   const [bufferMinutes, setBufferMinutes] = useState(15);
   const [plan, setPlan] = useState<AttendancePlan | null>(null);
@@ -58,8 +58,8 @@ export default function PlannerPage() {
     ? [
         {
           label: `Origin: ${plan.origin.address}`,
-          lat: plan.origin.lat || 37.7749,
-          lng: plan.origin.lng || -122.4194,
+          lat: plan.origin.lat || 22.8046,
+          lng: plan.origin.lng || 86.2029,
         },
         ...plan.items
           .filter((i) => i.included)

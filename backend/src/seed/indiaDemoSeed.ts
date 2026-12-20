@@ -13,11 +13,11 @@ export const DEMO_EMAIL = 'demo@festisync.app';
 export const DEMO_PASSWORD = 'DemoFestiSync2027!';
 export const DEMO_USER_ID = 'demo-user-ananya-kolkata';
 
-export const KOLKATA_ORIGIN = {
-  address: 'Salt Lake, Sector V, Kolkata, West Bengal 700091',
-  lat: 22.5726,
-  lng: 88.4339,
-  label: 'Salt Lake Sector V, Kolkata',
+export const JAMSHEDPUR_ORIGIN = {
+  address: 'Bistupur, Jamshedpur, Jharkhand 831001',
+  lat: 22.8046,
+  lng: 86.2029,
+  label: 'Bistupur, Jamshedpur',
 };
 
 function isoDaysFromNow(days: number, hourIst: number, minute = 0): string {
@@ -53,7 +53,7 @@ export async function seedIndiaDemoData(
       passwordHash: auth.hashPassword(DEMO_PASSWORD),
       timezone: 'Asia/Kolkata',
       defaultBufferMinutes: 20,
-      defaultLocation: KOLKATA_ORIGIN,
+      defaultLocation: JAMSHEDPUR_ORIGIN,
       notificationPreferences: {
         inApp: true,
         webPush: true,
@@ -197,16 +197,16 @@ export async function seedIndiaDemoData(
     {
       eventId: 'demo-evt-tech-summit',
       userId,
-      title: 'Kolkata Tech & AI Summit 2026',
+      title: 'Ranchi & Bengaluru Tech Founders Meetup',
       description: 'Keynote, product showcase, and networking dinner.',
       category: 'CORPORATE',
       startAt: isoDaysFromNow(12, 10, 0),
       endAt: isoDaysFromNow(12, 17, 0),
       venue: {
-        address: 'Biswa Bangla Convention Centre, New Town, Kolkata, West Bengal 700156',
-        lat: 22.5809,
-        lng: 88.4633,
-        label: 'Biswa Bangla Convention Centre',
+        address: 'Radisson Blu, Kadru Diversion Rd, Ranchi, Jharkhand 834001',
+        lat: 23.3441,
+        lng: 85.3096,
+        label: 'Radisson Blu, Ranchi',
       },
       priority: 3,
       minAttendanceMinutes: 120,
@@ -219,15 +219,15 @@ export async function seedIndiaDemoData(
       eventId: 'demo-evt-anniversary-past',
       userId,
       title: "Dada's 60th Birthday & Anniversary",
-      description: 'Completed family celebration at 6 Ballygunge Place.',
+      description: 'Completed family celebration in Bhubaneswar.',
       category: 'FAMILY',
       startAt: isoDaysFromNow(-4, 19, 0),
       endAt: isoDaysFromNow(-4, 22, 0),
       venue: {
-        address: '6 Ballygunge Place, Kolkata, West Bengal 700019',
-        lat: 22.5262,
-        lng: 88.3652,
-        label: '6 Ballygunge Place',
+        address: 'Mayfair Lagoon, Jaydev Vihar, Bhubaneswar, Odisha 751013',
+        lat: 20.2961,
+        lng: 85.8245,
+        label: 'Mayfair Lagoon, Bhubaneswar',
       },
       priority: 1,
       minAttendanceMinutes: 120,
