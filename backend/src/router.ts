@@ -33,6 +33,7 @@ import { LocationAdapter } from './adapters/locationAdapter';
 import { SchedulerAdapter } from './adapters/schedulerAdapter';
 import { optimizeAttendance, TravelMatrix } from './services/attendanceOptimizer';
 import { ReminderService } from './services/reminderService';
+import { DEMO_EMAIL, seedIndiaDemoData } from './seed/indiaDemoSeed';
 
 export interface ApiRequest {
   method: string;
@@ -315,6 +316,9 @@ export class ApiRouter {
     const b = body as { email?: string; password?: string };
     if (!b?.email || !b?.password) {
       return { status: 400, body: { error: 'Email and password are required' } };
+    }
+    if (b.email.toLowerCase() === DEMO_EMAIL) {
+      await seedIndiaDemoData(this.store, this.auth, false);
     }
     const existing = await this.store.getUserByEmail(b.email);
     if (!existing || existing.passwordHash !== this.auth.hashPassword(b.password)) {

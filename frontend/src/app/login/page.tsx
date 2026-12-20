@@ -92,6 +92,36 @@ export default function LoginPage() {
           </button>
         </form>
 
+        <button
+          type="button"
+          disabled={loading}
+          onClick={async () => {
+            setError('');
+            setLoading(true);
+            try {
+              const res = await apiFetch<{ token: string; user: User; authMode?: 'cognito' | 'local-dev' }>(
+                '/auth/login',
+                {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    email: 'demo@festisync.app',
+                    password: 'DemoFestiSync2027!',
+                  }),
+                }
+              );
+              setSession(res.token, res.user, res.authMode || 'local-dev');
+              router.push('/dashboard');
+            } catch (err) {
+              setError(err instanceof Error ? err.message : 'Demo login failed');
+            } finally {
+              setLoading(false);
+            }
+          }}
+          className="mt-3 w-full rounded-xl border border-glacier/50 bg-frost/60 py-2.5 text-sm font-semibold text-ink transition hover:bg-frost disabled:opacity-60 dark:bg-[#0D2238] dark:text-snow"
+        >
+          Continue as Demo User (Kolkata, India)
+        </button>
+
         <p className="mt-6 text-center text-sm text-navy/75 dark:text-frost/75">
           New to FestiSync?{' '}
           <Link href="/register" className="font-semibold text-ink underline dark:text-glacier">
