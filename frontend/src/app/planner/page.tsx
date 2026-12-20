@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Route, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
@@ -8,12 +8,23 @@ import { MobilePlanner } from '@/components/mobile/MobilePlanner';
 import { RouteMap } from '@/components/RouteMap';
 import { apiFetch } from '@/lib/api';
 import { useDevicePresentation } from '@/lib/useDevicePresentation';
-import { AttendancePlan, Event, PlanStrategy } from '@festisync/shared';
+import { AttendancePlan, Event, PlanStrategy, UserPreferences } from '@festisync/shared';
 
 export default function PlannerPage() {
   const qc = useQueryClient();
   const { isMobile } = useDevicePresentation();
   const [origin, setOrigin] = useState('Bistupur, Jamshedpur, Jharkhand 831001');
+
+  const { data: profileData } = useQuery({
+    queryKey: ['profile'],
+    queryFn: () => apiFetch<{ preferences?: UserPreferences }>('/profile'),
+  });
+
+  useEffect(() => {
+    if (profileData?.preferences?.defaultOrigin?.address) {
+      setOrigin(profileData.preferences.defaultOrigin.address);
+    }
+  }, [profileData]);
   const [strategy, setStrategy] = useState<PlanStrategy>('MAX_ATTENDANCE');
   const [bufferMinutes, setBufferMinutes] = useState(15);
   const [plan, setPlan] = useState<AttendancePlan | null>(null);
@@ -67,8 +78,8 @@ export default function PlannerPage() {
             const ev = events.find((e) => e.eventId === i.eventId);
             return {
               label: i.eventTitle,
-              lat: ev?.venue.lat || 37.78,
-              lng: ev?.venue.lng || -122.41,
+              lat: ev?.venue.lat || 22.8046,
+              lng: ev?.venue.lng || 86.2029,
             };
           }),
       ]

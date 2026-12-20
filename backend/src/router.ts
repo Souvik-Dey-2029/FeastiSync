@@ -304,7 +304,7 @@ export class ApiRouter {
     await this.store.savePreferences({
       userId,
       language: 'en',
-      defaultOrigin: { address: 'San Francisco, CA', lat: 37.7749, lng: -122.4194 },
+      defaultOrigin: { address: 'Bistupur, Jamshedpur, Jharkhand 831001', lat: 22.8046, lng: 86.2029 },
       alertSettings: { webPushEnabled: true, emailEnabled: false, defaultLeadMinutes: 60 },
       onboardingCompleted: false,
     });
@@ -345,7 +345,7 @@ export class ApiRouter {
     const currentPrefs = (await this.store.getPreferences(userId)) || {
       userId,
       language: 'en',
-      defaultOrigin: { address: 'San Francisco, CA', lat: 37.7749, lng: -122.4194 },
+      defaultOrigin: { address: 'Bistupur, Jamshedpur, Jharkhand 831001', lat: 22.8046, lng: 86.2029 },
       alertSettings: { webPushEnabled: true, emailEnabled: false, defaultLeadMinutes: 60 },
       onboardingCompleted: false,
     };

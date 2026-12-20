@@ -7,9 +7,9 @@ import { apiFetch } from '@/lib/api';
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const [originAddress, setOriginAddress] = useState('San Francisco, CA');
+  const [originAddress, setOriginAddress] = useState('Bistupur, Jamshedpur, Jharkhand 831001');
   const [timezone, setTimezone] = useState(
-    Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+    Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata'
   );
   const [language, setLanguage] = useState('en');
   const [leadMinutes, setLeadMinutes] = useState(60);

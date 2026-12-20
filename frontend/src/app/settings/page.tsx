@@ -1,18 +1,31 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { AppShell } from '@/components/AppShell';
 import { MobileSettings } from '@/components/mobile/MobileSettings';
 import { apiFetch, useAuthStore } from '@/lib/api';
 import { useDevicePresentation } from '@/lib/useDevicePresentation';
+import { UserPreferences } from '@festisync/shared';
 
 export default function SettingsPage() {
   const { user } = useAuthStore();
   const { isMobile } = useDevicePresentation();
   const [name, setName] = useState(user?.name || '');
-  const [timezone, setTimezone] = useState(user?.timezone || 'UTC');
-  const [origin, setOrigin] = useState('San Francisco, CA');
+  const [timezone, setTimezone] = useState(user?.timezone || 'Asia/Kolkata');
+  const [origin, setOrigin] = useState('Bistupur, Jamshedpur, Jharkhand 831001');
   const [saved, setSaved] = useState(false);
+
+  const { data: profileData } = useQuery({
+    queryKey: ['profile'],
+    queryFn: () => apiFetch<{ preferences?: UserPreferences }>('/profile'),
+  });
+
+  useEffect(() => {
+    if (profileData?.preferences?.defaultOrigin?.address) {
+      setOrigin(profileData.preferences.defaultOrigin.address);
+    }
+  }, [profileData]);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
